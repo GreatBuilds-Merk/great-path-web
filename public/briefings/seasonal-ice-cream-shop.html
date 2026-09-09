@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seasonal Ice Cream Shop | Twelve months to August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+ rel="stylesheet">
+<style>
+:root{
+  --navy:#1C2E52; --gold:#C08A2D; --slate:#8A9BB5;
+  --ink:#1C2E52; --line:#e2e5ea; --card:#ffffff;
+  --bg:#f6f7f9; --gold-wash:#f6ecd9; --bad:#B3311F;
+  /* Contrast: --label was --slate (#8A9BB5), about 2.9:1 on white, which
+     failed on exactly the small uppercase text it was used for. Section
+     labels and axis text now use --label (7.0:1) and --muted (6.6:1).
+     --slate survives only as a decorative stroke colour. */
+  --muted:#54606f; --label:#445061;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+     font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+     font-variant-numeric:tabular-nums}
+.page{max-width:860px;margin:0 auto;padding:32px 22px 60px}
+
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;
+  gap:18px;border-bottom:3px solid var(--navy);padding-bottom:16px;margin-bottom:10px}
+.brand{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+  font-weight:700}
+.biz{font-size:32px;font-weight:700;line-height:1.14;margin:4px 0 0;
+  letter-spacing:-.015em}
+.period{font-size:16px;color:var(--muted);text-align:right;white-space:nowrap;
+  font-weight:600}
+.asof{font-size:13px;color:var(--muted);margin-top:3px;font-weight:400}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:26px;margin-top:20px}
+.card h2{font-size:13px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--label);margin:0 0 18px;font-weight:700}
+
+.hero{background:var(--navy);color:#fff;border:none}
+.hero h2{color:rgba(255,255,255,.75)}
+.bignum{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.025em}
+.bigsub{font-size:17px;color:rgba(255,255,255,.84);margin-top:9px}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;padding:7px 15px;border-radius:99px;margin-top:16px}
+.pill.behind{background:var(--bad);color:#fff}
+.pill.on_track,.pill.held{background:var(--gold);color:#231903}
+.pill.ahead{background:#256b43;color:#fff}
+.pill.below{background:var(--bad);color:#fff}
+
+.rows{width:100%;border-collapse:collapse;font-size:17px}
+.rows td{padding:13px 0;border-bottom:1px solid var(--line)}
+.rows tr:last-child td{border-bottom:none}
+.rows .num{text-align:right;white-space:nowrap;font-weight:600}
+.rows .pos{color:#256b43} .rows .neg{color:var(--bad)}
+.rows .tot td{font-weight:700;border-top:2px solid var(--navy);border-bottom:none;
+  font-size:18px}
+.rows .sub{font-size:14px;color:var(--muted);font-weight:400}
+.bar{height:7px;border-radius:4px;background:#eef0f4;margin-top:7px;overflow:hidden;
+  max-width:340px}
+.bar i{display:block;height:100%;background:var(--slate)}
+
+.note{font-size:16px;color:var(--muted);margin-top:18px;padding-top:15px;
+  border-top:1px solid var(--line);line-height:1.6}
+.warn{background:var(--gold-wash);border-left:4px solid var(--gold);
+  padding:16px 18px;border-radius:0 8px 8px 0;font-size:17px;margin-top:18px;
+  line-height:1.6;color:#3a2f14}
+.challenge{border-left:4px solid var(--gold);padding-left:20px}
+.challenge p{margin:0 0 14px;font-size:21px;line-height:1.45;font-weight:600}
+.commit{font-size:16px;color:var(--muted)}
+.commit b{color:var(--navy)}
+.outcome{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;
+  padding:4px 10px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.outcome.missed{background:#fbe4e0;color:var(--bad)}
+.outcome.met{background:#e2f0e7;color:#256b43}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);display:flex;justify-content:space-between;
+  gap:14px;flex-wrap:wrap}
+svg{display:block;width:100%;height:auto}
+
+@media (max-width:700px){
+  body{font-size:17px}
+  .page{padding:20px 15px 44px}
+  .masthead{flex-direction:column;align-items:flex-start;gap:7px}
+  .period{text-align:left}
+  .biz{font-size:26px} .bignum{font-size:42px}
+  .card{padding:20px}
+  .challenge p{font-size:19px}
+  .grid{grid-template-columns:1fr}
+  .rows{font-size:16px}
+}
+
+/* Screen wants large. Print wants dense enough to hold the 2-pager. Same
+   document, two targets, so the scale steps back down here. */
+@media print{
+  body{background:#fff;font-size:12px;line-height:1.45}
+  .page{max-width:none;padding:0}
+  .biz{font-size:22px} .period{font-size:12px} .asof{font-size:10px}
+  .card{break-inside:avoid;padding:16px;margin-top:12px;border-radius:8px}
+  .card h2{font-size:10px;margin-bottom:11px}
+  .bignum{font-size:34px} .bigsub{font-size:13px}
+  .rows{font-size:12px} .rows td{padding:8px 0}
+  .note,.warn,.commit{font-size:11.5px}
+  .challenge p{font-size:15px}
+  .pill{font-size:10px;padding:5px 11px}
+  .pagebreak{break-before:page}
+  .noprint{display:none}
+}
+</style></head><body><div class="page">
+<div class="masthead">
+  <div><div class="brand">Great Path &middot; Mile Marker</div>
+  <h1 class="biz">Seasonal Ice Cream Shop</h1></div>
+  <div class="period">Twelve months to August 2026<div class="asof">Showing the last closed period
+   &middot; viewed September 2026</div></div>
+</div>
+<div class="card hero"><h2>Where the business stands</h2>
+<div class="bignum">$214.9k</div>
+<div class="bigsub">revenue for the twelve months to August 2026, taken from
+the Square register and reconciled to QuickBooks &middot;
+76.4% gross margin</div>
+<span class="pill behind">$38.7k below breakeven</span>
+<div class="bigsub" style="margin-top:16px">The trading season is profitable.
+The four closed months lose more than the trading season makes. That single
+fact explains the year, and it is what the plan has to solve.</div></div><div class="card"><h2>The twelve months to August 2026</h2>
+<table class="rows">
+<tr><td>Square net sales<div class="sub">gross sales $201.5k
+  less $12.3k of discounts and comps and
+  $60 of returns</div></td>
+  <td class="num">$189.2k</td></tr>
+<tr><td>Delivery and wholesale accounts<div class="sub">billed outside the
+  register, from QuickBooks</div></td>
+  <td class="num">$19.4k</td></tr>
+<tr><td>Other product income<div class="sub">three separate wholesale lots</div></td>
+  <td class="num">$10.8k</td></tr>
+<tr><td>Less orders counted in both systems<div class="sub">invoices rung
+  through the register and also billed in QuickBooks</div></td>
+  <td class="num">($4.4k)</td></tr>
+<tr class="tot"><td>Revenue</td><td class="num">$214.9k</td></tr>
+<tr><td>Cost of goods</td><td class="num">$50.8k</td></tr>
+<tr class="tot"><td>Gross profit<div class="sub">76.4%
+  margin, which is healthy and is not the problem</div></td>
+  <td class="num">$164.2k</td></tr>
+<tr><td>Operating expenses as booked</td>
+  <td class="num">$205.1k</td></tr>
+<tr><td>Plus August costs not yet entered<div class="sub">the P&amp;L was run
+  on 2 September, two days after month end, so August rent, utilities and
+  business services had not been posted. Accrued at the three month
+  average.</div></td>
+  <td class="num">$10.5k</td></tr>
+<tr><td>Less one-time reopening repairs<div class="sub">March, bringing the
+  shop back after a closed winter. The $7.0k spent April to
+  July stays in as ordinary upkeep.</div></td>
+  <td class="num">($12.7k)</td></tr>
+<tr class="tot"><td>Normalised operating result</td>
+  <td class="num neg">-$38.7k</td></tr>
+</table>
+<div class="note"><b>Why this differs from an earlier draft.</b> An earlier
+version of this analysis reported $220.9k of revenue and a
+$15.2k loss. It used gross sales rather than net, it
+did not accrue the unposted August costs, and it treated all
+$19.8k of repairs as non-recurring. All three
+have been corrected here. The business has not changed. The accounting has.
+</div></div><div class="card"><h2>Reading the two systems together</h2>
+<p>Square and QuickBooks disagree about revenue by roughly $17,800 across the
+year. It is worth understanding why, because it looks alarming and is not.</p>
+<table class="rows">
+<tr><td>Card payments taken through Square</td>
+  <td class="num">$166.0k</td></tr>
+<tr><td>Less sales tax collected on those cards</td>
+  <td class="num">($8.2k)</td></tr>
+<tr><td>Less tips collected on those cards</td>
+  <td class="num">($11.7k)</td></tr>
+<tr class="tot"><td>Card revenue</td>
+  <td class="num">$146.0k</td></tr>
+<tr><td>Square net sales settled by card</td>
+  <td class="num">$145.6k</td></tr>
+<tr class="tot"><td>Unexplained difference</td>
+  <td class="num">$419</td></tr>
+</table>
+<div class="note"><b>The QuickBooks "Square sales" line is a bank deposit,
+not a sales figure.</b> It captures card settlements including sales tax and
+tips, and it cannot see cash at all. The shop takes
+$44.9k a year in cash,
+20.8% of everything collected, and none
+of it reaches that line. Once tax and tips come out and cash is counted
+separately, the two systems agree to within $419 on a
+$214.9k business, or
+0.2%. Revenue in this report is taken from
+the register, which counts every tender. Costs are taken from QuickBooks.
+</div></div><div class="card"><h2>The shape of the year</h2>
+<svg viewBox="0 0 760 300" class="chart" role="img"><rect x="180" y="30" width="217" height="240" fill="#f6ecd9" opacity=".75"/><text x="289" y="44" class="lbl" text-anchor="middle" fill="#8a6a1c">CLOSED FOR THE SEASON</text><line x1="68" y1="215.0" x2="722" y2="215.0" stroke="#8A9BB5" stroke-width="1.2"/><rect x="80.7" y="142.5" width="36.8" height="72.5" fill="#1C2E52" rx="2"/><text x="99.1" y="280" class="lbl" text-anchor="middle">Sep</text><rect x="134.8" y="174.5" width="36.8" height="40.4" fill="#1C2E52" rx="2"/><text x="153.2" y="280" class="lbl" text-anchor="middle">Oct</text><rect x="189.0" y="196.4" width="36.8" height="18.6" fill="#1C2E52" rx="2"/><text x="207.4" y="280" class="lbl" text-anchor="middle">Nov</text><rect x="243.2" y="211.5" width="36.8" height="3.5" fill="#1C2E52" rx="2"/><text x="261.6" y="280" class="lbl" text-anchor="middle">Dec</text><rect x="297.3" y="209.8" width="36.8" height="5.2" fill="#1C2E52" rx="2"/><text x="315.8" y="280" class="lbl" text-anchor="middle">Jan</text><rect x="351.5" y="208.7" width="36.8" height="6.3" fill="#1C2E52" rx="2"/><text x="369.9" y="280" class="lbl" text-anchor="middle">Feb</text><rect x="405.7" y="164.3" width="36.8" height="50.6" fill="#1C2E52" rx="2"/><text x="424.1" y="280" class="lbl" text-anchor="middle">Mar</text><rect x="459.8" y="115.4" width="36.8" height="99.6" fill="#1C2E52" rx="2"/><text x="478.2" y="280" class="lbl" text-anchor="middle">Apr</text><rect x="514.0" y="96.5" width="36.8" height="118.5" fill="#1C2E52" rx="2"/><text x="532.4" y="280" class="lbl" text-anchor="middle">May</text><rect x="568.2" y="38.0" width="36.8" height="177.0" fill="#1C2E52" rx="2"/><text x="586.6" y="280" class="lbl" text-anchor="middle">Jun</text><rect x="622.3" y="76.6" width="36.8" height="138.4" fill="#1C2E52" rx="2"/><text x="640.8" y="280" class="lbl" text-anchor="middle">Jul</text><rect x="676.5" y="111.0" width="36.8" height="104.0" fill="#1C2E52" rx="2"/><text x="694.9" y="280" class="lbl" text-anchor="middle">Aug</text><polyline points="99.1,236.7 153.2,256.2 207.4,260.5 261.6,262.0 315.8,251.9 369.9,255.0 424.1,219.9 478.2,203.7 532.4,246.2 586.6,158.4 640.8,191.4 694.9,187.8" fill="none" stroke="#B3311F" stroke-width="2.6"/><circle cx="99.1" cy="236.7" r="3.2" fill="#B3311F"/><circle cx="153.2" cy="256.2" r="3.2" fill="#B3311F"/><circle cx="207.4" cy="260.5" r="3.2" fill="#B3311F"/><circle cx="261.6" cy="262.0" r="3.2" fill="#B3311F"/><circle cx="315.8" cy="251.9" r="3.2" fill="#B3311F"/><circle cx="369.9" cy="255.0" r="3.2" fill="#B3311F"/><circle cx="424.1" cy="219.9" r="3.2" fill="#B3311F"/><circle cx="478.2" cy="203.7" r="3.2" fill="#B3311F"/><circle cx="532.4" cy="246.2" r="3.2" fill="#B3311F"/><circle cx="586.6" cy="158.4" r="3.2" fill="#B3311F"/><circle cx="640.8" cy="191.4" r="3.2" fill="#B3311F"/><circle cx="694.9" cy="187.8" r="3.2" fill="#B3311F"/><text x="64" y="257.8" class="lbl" text-anchor="end">-$10.0k</text><text x="64" y="219.0" class="lbl" text-anchor="end">$0</text><text x="64" y="180.1" class="lbl" text-anchor="end">$10.0k</text><text x="64" y="141.3" class="lbl" text-anchor="end">$20.0k</text><text x="722" y="24" class="lbl" text-anchor="end">bars: revenue &#183; line: monthly result</text></svg>
+<table class="rows">
+<tr><td>Trading season, March to October<div class="sub">eight months</div></td>
+  <td class="num">$206.3k</td>
+  <td class="num pos">$5.0k</td></tr>
+<tr><td>Closed season, November to February<div class="sub">four months</div></td>
+  <td class="num">$8.6k</td>
+  <td class="num neg">-$43.7k</td></tr>
+<tr class="tot"><td>Full year</td><td class="num">$214.9k</td>
+  <td class="num neg">-$38.7k</td></tr>
+</table>
+<div class="note"><b>This is the whole story in one line.</b> The shop earns
+$8.6k across the four closed months and spends
+$52.3k getting through them, of
+which $34.9k is rent and utilities on a
+building nobody is standing in. The trading season makes money. The winter
+takes it back and more.</div></div><div class="card"><h2>Where the money goes</h2>
+<svg viewBox="0 0 760 44" class="chart" role="img"><rect x="0.0" y="0" width="300.4" height="24" fill="#1C2E52"/><text x="150.2" y="16" class="lbl" text-anchor="middle" fill="#fff">40%</text><rect x="300.4" y="0" width="239.4" height="24" fill="#2E4A7D"/><text x="420.1" y="16" class="lbl" text-anchor="middle" fill="#fff">31%</text><rect x="539.8" y="0" width="108.6" height="24" fill="#4A6BA5"/><text x="594.1" y="16" class="lbl" text-anchor="middle" fill="#fff">14%</text><rect x="648.4" y="0" width="36.8" height="24" fill="#8A9BB5"/><rect x="685.1" y="0" width="26.4" height="24" fill="#C08A2D"/><rect x="711.5" y="0" width="26.3" height="24" fill="#d4a854"/><rect x="737.8" y="0" width="13.8" height="24" fill="#e0c48a"/><rect x="751.7" y="0" width="8.3" height="24" fill="#eee0c0"/></svg>
+<table class="rows"><tr><td>Rent</td><td class="num">$80.2k</td><td class="num">37.3% of revenue</td></tr><tr><td>Payroll</td><td class="num">$63.9k</td><td class="num">29.7% of revenue</td></tr><tr><td>Utilities</td><td class="num">$29.0k</td><td class="num">13.5% of revenue</td></tr><tr><td>Business services</td><td class="num">$9.8k</td><td class="num">4.6% of revenue</td></tr><tr><td>Repairs, recurring</td><td class="num">$7.0k</td><td class="num">3.3% of revenue</td></tr><tr><td>Card and bank fees</td><td class="num">$7.0k</td><td class="num">3.3% of revenue</td></tr><tr><td>Advertising</td><td class="num">$3.7k</td><td class="num">1.7% of revenue</td></tr><tr><td>Everything else</td><td class="num">$2.2k</td><td class="num">1.0% of revenue</td></tr>
+<tr class="tot"><td>Normalised operating expense</td>
+  <td class="num">$202.9k</td>
+  <td class="num">94.4%</td></tr>
+</table>
+<div class="note"><b>Rent is 37.3% of revenue.</b>
+A food business normally runs 6% to 10%. At the current rent this shop needs
+about $801.9k of sales for occupancy to sit in a normal range, which
+is roughly four times what it does today. Rent is not a line to trim. It is
+the structural fact the business is built on, and it is the first thing to
+put on the table in any purchase.</div></div><div class="card"><h2>The plan, September 2026 to August 2027</h2>
+<svg viewBox="0 0 760 252" class="chart" role="img"><line x1="74" y1="44.4" x2="726" y2="44.4" stroke="#B3311F" stroke-width="2" stroke-dasharray="7 4"/><text x="726" y="36.4" class="lbl" text-anchor="end" fill="#B3311F">BREAKEVEN $265.6k</text><rect x="97.3" y="77.5" width="82.7" height="140.5" fill="#54606f" rx="2"/><text x="138.6" y="70.5" class="lbl" text-anchor="middle" fill="#54606f">$214.9k</text><text x="138.6" y="234" class="lbl" text-anchor="middle">Restated</text><text x="138.6" y="247" class="lbl" text-anchor="middle">12 months</text><rect x="226.5" y="77.5" width="82.7" height="7.0" fill="#B3311F" rx="2"/><text x="267.8" y="70.5" class="lbl" text-anchor="middle" fill="#B3311F">-$10.8k</text><text x="267.8" y="234" class="lbl" text-anchor="middle">less one-offs</text><rect x="355.7" y="71.8" width="82.7" height="12.7" fill="#C08A2D" rx="2"/><text x="397.0" y="64.8" class="lbl" text-anchor="middle" fill="#C08A2D">$19.5k</text><text x="397.0" y="234" class="lbl" text-anchor="middle">price increase</text><rect x="484.9" y="67.7" width="82.7" height="4.1" fill="#C08A2D" rx="2"/><text x="526.2" y="60.7" class="lbl" text-anchor="middle" fill="#C08A2D">$6.3k</text><text x="526.2" y="234" class="lbl" text-anchor="middle">new accounts</text><rect x="614.1" y="67.7" width="82.7" height="150.3" fill="#1C2E52" rx="2"/><text x="655.4" y="60.7" class="lbl" text-anchor="middle" fill="#1C2E52">$230.0k</text><text x="655.4" y="234" class="lbl" text-anchor="middle">PLAN</text></svg>
+<table class="rows">
+<tr><td>Restated twelve months</td>
+  <td class="num">$214.9k</td></tr>
+<tr><td>Less income that will not repeat<div class="sub">three one-off
+  wholesale lots in the year just gone</div></td>
+  <td class="num">($10.8k)</td></tr>
+<tr><td>Price increase from October<div class="sub">10% on the popular lines,
+  30% on the highest ticket items, 15% elsewhere. Weighted against what the
+  shop actually sold, that is 12.3%.</div></td>
+  <td class="num">$19.5k</td></tr>
+<tr><td>Three year round wholesale accounts<div class="sub">landing November,
+  so ten months in year one</div></td>
+  <td class="num">$6.3k</td></tr>
+<tr class="tot"><td>Plan revenue</td>
+  <td class="num">$230.0k</td></tr>
+<tr><td>Breakeven at this cost base<div class="sub">normalised operating
+  expense of $202.9k divided by the
+  76.4% gross margin</div></td>
+  <td class="num">$265.6k</td></tr>
+<tr class="tot"><td>Still short by<div class="sub">which is
+  $27.2k of gross profit</div></td>
+  <td class="num neg">($35.7k)</td></tr>
+</table>
+<div class="note"><b>Say the hard part plainly.</b> Everything currently
+scheduled, executed in full, gets the shop to $230.0k. That is
+real progress on $214.9k and it is still
+$35.7k short of paying for itself. An earlier draft set
+a target of $261.0k; built from named actions rather than a
+growth rate, the actions on the table do not reach it, and that target was
+itself below breakeven. A plan that claimed otherwise would not survive its
+first quarter, and neither party is helped by that.</div></div><div class="card"><h2>The new accounts, at full run rate</h2>
+<table class="rows">
+<tr><td><b>Account</b></td><td class="num"><b>Revenue</b></td>
+  <td class="num"><b>Gross profit</b></td></tr>
+<tr><td>Distributor account<div class="sub">100 units a month, sold at $2.70, costing $0.76, so $1.94 of margin each</div></td><td class="num">$3,240</td><td class="num">$2,328</td></tr><tr><td>Community center<div class="sub">50 units a month, sold at $3.60, costing $0.72, so $2.88 of margin each</div></td><td class="num">$2,160</td><td class="num">$1,728</td></tr><tr><td>Sports club<div class="sub">50 units a month, sold at $3.60, costing $0.72, so $2.88 of margin each</div></td><td class="num">$2,160</td><td class="num">$1,728</td></tr>
+<tr class="tot"><td>Combined, twelve months</td>
+  <td class="num">$7,560</td>
+  <td class="num">$5,784</td></tr>
+</table>
+<div class="note">These matter out of proportion to their size because they
+trade in <b>January and February</b>, which is the only revenue the shop has
+in those months. The sports club is sized here at 50 cups a month against
+an expectation it reaches 100. Every additional account of this shape is
+worth roughly $1,728 of gross profit and carries no rent, no fixtures
+and no extra hours.</div></div><div class="card"><h2>What closes the remaining gap</h2>
+<table class="rows">
+<tr><td><b>Operating result, year one</b></td>
+  <td class="num"><b>Result</b></td></tr>
+<tr><td>Plan as built, nothing else changes</td><td class="num neg">-$27.2k</td></tr><tr><td>Rent renegotiated to $5,400 a month</td><td class="num neg">-$11.8k</td></tr><tr><td>...and closed-season utilities halved</td><td class="num neg">-$8.2k</td></tr><tr><td>...and the sports club reaches 100 cups a month</td><td class="num neg">-$6.4k</td></tr><tr><td>...and four more accounts of this size</td><td class="num pos">$479</td></tr>
+</table>
+<div class="note"><b>Rent is the only line large enough to move this on its
+own.</b> At today's rent of about $6,683 a
+month, the plan cannot reach breakeven no matter how the menu is priced. At
+about $4,412 a month it reaches breakeven on the
+plan as written, with no additional sales at all. Any serious purchase
+should treat the lease as the first negotiation, not an inherited
+condition.</div></div><h1 class="sect">What is working</h1><div class="card"><h2>The gross margin is not the problem</h2><p>At 76.4% the shop keeps more of every dollar than most food businesses. On $230.0k of plan revenue that is $175.6k of gross profit. The product works and it is priced below what the market will bear, which is why the October increase carries so little risk.</p></div><div class="card"><h2>The price increase can absorb a real drop in traffic</h2><p>A 12.3% increase stays revenue positive until volume falls 10.9%, and gross profit positive until it falls 13.9%. Losing one customer in eight and still finishing ahead is a wide margin for error on a change that costs nothing to make.</p></div><div class="card"><h2>Wholesale is the only thing that earns in winter</h2><p>The four closed months brought in $8.6k against $52.3k of cost. Three accounts at $350 a month roughly triple winter revenue. They do not fix the winter, but they are the only lever that touches it without opening the doors.</p></div><div class="card"><h2>The register data is clean enough to run a business on</h2><p>Category level sales reconcile to the penny across every month tested, and the monthly category report carries unit counts, so customer counts and average ticket can be tracked from here on. Most businesses this size cannot produce that.</p></div><h1 class="sect">What has to be solved</h1><div class="card challenge"><h2>Occupancy cost is the structural issue</h2><p>Rent and utilities together are 50.8% of revenue. Twelve months of rent sit on eight months of trading. Until that changes, every other improvement is filling a bucket with a hole in it.</p><div class="note"><b>What to do about it.</b> Open the lease before agreeing a price. A reduction of roughly $2,270 a month is worth more than every other action in this plan combined.</div></div><div class="card challenge"><h2>Four months of the year earn almost nothing</h2><p>November to February produce $8.6k and consume $52.3k. The building is paid for whether or not anyone is in it.</p><div class="note"><b>What to do about it.</b> Three options and they are not exclusive: grow year round wholesale so the winter carries itself, find a seasonal sublet or shared use for the space, or cut the standby load so a closed month costs less to hold.</div></div><div class="card challenge"><h2>Getting people through the door is untested</h2><p>Foot traffic has never been measured against any deliberate marketing spend. Advertising ran at $3,695 for the year with no way to say what it returned, and the owner's own read is that most custom is repeat.</p><div class="note"><b>What to do about it.</b> The October reset is the moment to fix this. Set a customer count baseline from the register before the campaign starts, then read it monthly. Without the baseline the campaign cannot be judged.</div></div><div class="card challenge"><h2>Discounting rose sharply at the end of the season</h2><p>Discounts and comps ran 2.5% to 3.7% of sales through the spring and then 8.1% in July and 9.0% in August, about $5,580 across the two months.</p><div class="note"><b>What to do about it.</b> Worth knowing whether that was a deliberate promotion or drift. If it is drift, it cancels a quarter of the price increase before it starts.</div></div><div class="card challenge"><h2>Cash is a fifth of the business and does not appear in the P&L</h2><p>$44.9k came through the drawer as cash. QuickBooks' Square line only sees card settlements, so that cash is not in the reported income.</p><div class="note"><b>What to do about it.</b> Reconcile the cash to bank deposits before diligence starts. If it is all deposited this is a bookkeeping cleanup that makes the revenue story stronger. It is a question best answered before it is asked.</div></div><div class="card"><h2>How to read this document</h2>
+<p>Everything above the plan is history and traces to two files: the Square
+gross sales report for September 2025 to August 2026, and the QuickBooks
+profit and loss for the same period. Both are attached. Every figure in the
+plan is labelled as plan and is built from named actions with the arithmetic
+shown, not from a growth rate applied to last year.</p>
+<p>One number in the history is estimated rather than reported: the
+$10.5k of August costs that had not been entered when the
+P&amp;L was run. It is accrued at the trailing three month average and is
+called out wherever it appears.</p></div>
+<div class="foot"><span>AI where it helps, human where it matters.</span>
+<span>Great Path Advisors</span></div>
+</div></body></html>

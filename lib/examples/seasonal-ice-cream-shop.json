@@ -1,0 +1,46 @@
+{
+ "slug": "seasonal-ice-cream-shop",
+ "company": {
+  "name": "Seasonal Ice Cream Shop",
+  "short": "Seasonal Ice Cream Shop"
+ },
+ "meta": {
+  "industry": "Seasonal food retail",
+  "path": "Exit",
+  "revenue": "~$215K annual",
+  "blurb": "A seasonal shop being prepared for sale. What the buyer has to be shown, why the trading season is profitable and the year is not, and the one line big enough to change the answer."
+ },
+ "kpis": [
+  {
+   "icon": "coins",
+   "label": "REVENUE \u00b7 12 MONTHS",
+   "value": "$215K",
+   "delta": "76.4%",
+   "dir": "up",
+   "m": "gross margin",
+   "y": "reconciled from register and books"
+  },
+  {
+   "icon": "gauge",
+   "label": "BELOW BREAKEVEN",
+   "value": "$38.7K",
+   "delta": "",
+   "dir": "down",
+   "m": "normalised",
+   "y": "breakeven sits at $266K"
+  },
+  {
+   "icon": "clock",
+   "label": "RENT \u00b7 SHARE OF REVENUE",
+   "value": "37.3%",
+   "delta": "",
+   "dir": "down",
+   "m": "norm is 6% to 10%",
+   "y": "twelve months of rent on eight of trading"
+  }
+ ],
+ "external": "/briefings/seasonal-ice-cream-shop.html",
+ "real": false,
+ "anonymized": true,
+ "basis": "Built from a real engagement. Every name changed and every dollar figure rescaled, so the ratios, seasonality and analysis are real and the absolute numbers are not."
+}

@@ -4,7 +4,11 @@ import { EXAMPLES, getExample } from "@/lib/examples";
 import { BRAND } from "@/lib/brand";
 
 export function generateStaticParams() {
-  return EXAMPLES.map((e) => ({ slug: e.slug }));
+  // Examples with `external` are standalone briefings served straight from
+  // /public/briefings. They carry none of the fields <Briefing> renders, so
+  // generating a route for one crashes the build rather than 404ing at
+  // runtime. Exclude them here and refuse them in the page below.
+  return EXAMPLES.filter((e) => !e.external).map((e) => ({ slug: e.slug }));
 }
 
 export function generateMetadata({ params }) {
@@ -20,7 +24,7 @@ import Briefing from "@/components/Briefing";
 
 export default function ExamplePage({ params }) {
   const e = getExample(params.slug);
-  if (!e) notFound();
+  if (!e || e.external) notFound();
 
   return (
     <>

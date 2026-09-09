@@ -19,9 +19,11 @@ export default function Examples() {
           </div>
           <h1 style={{ marginTop: 12 }}>This is what shows up every month.</h1>
           <p className="lead" style={{ marginTop: 16 }}>
-            Two of these are samples, illustrative businesses built to show the format and the
-            depth of the analysis. The third is a real client briefing, with the name and logo
-            changed at their request.
+            Some of these are samples, illustrative businesses built to show the format and the
+            depth of the analysis. One is a real client briefing, with the name and logo changed
+            at their request. Where a business would be recognisable from its numbers alone, the
+            figures are rescaled and the card says so: the ratios and the analysis are real, the
+            dollar amounts are not.
           </p>
         </div>
       </section>
@@ -29,8 +31,13 @@ export default function Examples() {
       <section>
         <div className="wrap">
           <div className="grid cols-3">
-            {EXAMPLES.map((e) => (
-              <Link href={`/examples/${e.slug}`} className="card path-card" key={e.slug}>
+            {EXAMPLES.map((e) => {
+              // Standalone briefings live in /public/briefings and are not
+              // rendered from the JSON schema, so they link out directly.
+              const Card = e.external ? "a" : Link;
+              const href = e.external || `/examples/${e.slug}`;
+              return (
+              <Card href={href} className="card path-card" key={e.slug}>
                 <span
                   className="tag"
                   style={{ color: e.real ? "var(--gold-deep)" : "var(--muted)" }}
@@ -42,6 +49,11 @@ export default function Examples() {
                   {e.meta.industry} · {e.meta.revenue}
                 </p>
                 <p style={{ marginTop: 8 }}>{e.meta.blurb}</p>
+                {e.basis && (
+                  <p className="small" style={{ marginTop: 8, color: "var(--muted)" }}>
+                    {e.basis}
+                  </p>
+                )}
 
                 <div
                   style={{
@@ -74,8 +86,9 @@ export default function Examples() {
                 <span className="more">
                   Read the full briefing <Icon name="arrow" size={15} />
                 </span>
-              </Link>
-            ))}
+              </Card>
+              );
+            })}
           </div>
 
         </div>
