@@ -7,40 +7,40 @@
  "meta": {
   "industry": "Seasonal food retail",
   "path": "Exit",
-  "revenue": "~$215K annual",
-  "blurb": "A seasonal shop being prepared for sale. What the buyer has to be shown, why the trading season is profitable and the year is not, and the one line big enough to change the answer."
+  "revenue": "~$119K annual",
+  "blurb": "A seasonal shop being prepared for sale. What the next owner is buying, the four named actions that turn it profitable, and the one line big enough to decide the outcome."
  },
  "kpis": [
   {
    "icon": "coins",
-   "label": "REVENUE \u00b7 12 MONTHS",
-   "value": "$215K",
-   "delta": "76.4%",
+   "label": "GROSS MARGIN",
+   "value": "76.4%",
+   "delta": "",
    "dir": "up",
-   "m": "gross margin",
-   "y": "reconciled from register and books"
+   "m": "on $119K of revenue",
+   "y": "product works, priced under the market"
+  },
+  {
+   "icon": "road",
+   "label": "PATH TO PROFIT",
+   "value": "+$4.2K",
+   "delta": "",
+   "dir": "up",
+   "m": "at full run rate",
+   "y": "from -$21.5K today, four named actions"
   },
   {
    "icon": "gauge",
-   "label": "BELOW BREAKEVEN",
-   "value": "$38.7K",
-   "delta": "",
-   "dir": "down",
-   "m": "normalised",
-   "y": "breakeven sits at $266K"
-  },
-  {
-   "icon": "clock",
    "label": "RENT \u00b7 SHARE OF REVENUE",
    "value": "37.3%",
    "delta": "",
    "dir": "down",
    "m": "norm is 6% to 10%",
-   "y": "twelve months of rent on eight of trading"
+   "y": "twelve months of lease, eight of trading"
   }
  ],
  "external": "/briefings/seasonal-ice-cream-shop.html",
  "real": false,
  "anonymized": true,
- "basis": "Built from a real engagement. Every name changed and every dollar figure rescaled, so the ratios, seasonality and analysis are real and the absolute numbers are not."
+ "basis": "Built from a real engagement. Customer and business names removed; the figures are the business's own."
 }
