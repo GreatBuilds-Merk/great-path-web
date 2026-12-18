@@ -32,7 +32,7 @@ export default function Privacy() {
               with anyone.
             </Promise_>
             <Promise_>
-              We store only the summaries and reports we produce for you, and only for clients who
+              We store only the summaries and plans we produce for you, and only for clients who
               have agreed to our terms.
             </Promise_>
             <Promise_>
@@ -45,10 +45,10 @@ export default function Privacy() {
         <Clause n="Second" title="What we collect">
           <P>
             <strong>Contact information</strong> you give us: your name, email, business name, and
-            anything else you share when you book a call, send an email, or fill in a form.
+            anything else you share when you book a call, send an email, or fill in the contact form or the AI Readiness Audit on this site.
           </P>
           <P>
-            <strong>Business data</strong> you send us so we can do the work: financial exports,
+            <strong>Business information</strong> you share so we can do the work: financial exports,
             point-of-sale reports, spreadsheets, CRM exports, and similar. We only ever receive what
             you choose to send.
           </P>
@@ -61,8 +61,7 @@ export default function Privacy() {
 
         <Clause n="Third" title="What we do with it">
           <P>
-            We use your business data for exactly one thing: producing your reports and the advice
-            that goes with them. We use your contact information to communicate with you about your
+            We use your business data for exactly one thing: doing the consulting work you hired us for. We use your contact information to communicate with you about your
             work and, if you have asked us to, to send occasional updates you can unsubscribe from
             at any time.
           </P>
@@ -71,7 +70,7 @@ export default function Privacy() {
 
         <Clause n="Fourth" title="What we store, and for how long">
           <P>
-            We keep the <strong>summaries and reports</strong> we produce for you, so your history
+            We keep the <strong>summaries and plans</strong> we produce for you, so your history
             is available and each month can be compared against the last. We keep the source files
             you send only as long as we need them to produce and verify that work.
           </P>
@@ -88,8 +87,8 @@ export default function Privacy() {
           </P>
           <P>
             <strong>Google Workspace</strong> for email · <strong>Calendly</strong> for scheduling ·{" "}
-            <strong>Vercel</strong> for website hosting · and, where reports are delivered
-            electronically, secure file storage.
+            <strong>Resend</strong> for delivering the messages sent from our website forms ·{" "}
+            <strong>Vercel</strong> for website hosting · and secure file storage.
           </P>
           <P>
             Each of these can see only what passing through it requires. None of them receive your
@@ -100,7 +99,7 @@ export default function Privacy() {
         <Clause n="Sixth" title="How your data is protected">
           <P>
             Access is limited to the people who need it to do your work. In practice, that is
-            currently one person. Files are kept in access-controlled storage, and reports are
+            currently one person. Files are kept in access-controlled storage, and summaries are
             shared through private links rather than published anywhere public.
           </P>
           <P>

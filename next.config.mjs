@@ -7,48 +7,57 @@
 // Without these, that traffic hits a 404 and the ranking is lost — this file
 // is the single most important thing to get right at launch.
 //
-// Source: greatpathadvisors.com/sitemap.xml, captured 2026-08-25.
-// Full list and reasoning: ../Squarespace_URL_Inventory.md
+// Original source: greatpathadvisors.com/sitemap.xml, captured 2026-08-25.
+// Updated December 2026 for the consulting rebrand.
 // ============================================================================
 
 const redirects = [
-  // --- live pages, one-to-one -------------------------------------------
-  { source: "/home", destination: "/", permanent: true },
-  { source: "/operator-path", destination: "/paths/operator", permanent: true },
-  { source: "/sales-brief", destination: "/paths/sales", permanent: true },
-  { source: "/growth-path", destination: "/paths/automation", permanent: true },
-  { source: "/cleanup-path-1", destination: "/paths/cleanup", permanent: true },
-  { source: "/cleanup-path", destination: "/paths/cleanup", permanent: true },
+  // --- December 2026 consulting rebrand -----------------------------------
+  // The six Paths collapsed into one Guided Path. Every old Path URL lands there.
+  { source: "/operator-path", destination: "/guided-path", permanent: true },
+  { source: "/sales-brief", destination: "/guided-path", permanent: true },
+  { source: "/growth-path", destination: "/guided-path", permanent: true },
+  { source: "/cleanup-path-1", destination: "/guided-path", permanent: true },
+  { source: "/cleanup-path", destination: "/guided-path", permanent: true },
+  { source: "/ownership-path", destination: "/guided-path", permanent: true },
+  { source: "/growth-patharchive", destination: "/guided-path", permanent: true },
+  { source: "/cleanup-patharchive", destination: "/guided-path", permanent: true },
+  { source: "/paths", destination: "/guided-path", permanent: true },
+  { source: "/paths/operator", destination: "/guided-path", permanent: true },
+  { source: "/paths/sales", destination: "/guided-path", permanent: true },
+  { source: "/paths/automation", destination: "/guided-path", permanent: true },
+  { source: "/paths/cleanup", destination: "/guided-path", permanent: true },
+  { source: "/data-prep", destination: "/guided-path", permanent: true },
+  { source: "/the-great-path-difference", destination: "/guided-path", permanent: true },
+
+  // --- Exit Path keeps its own page: /paths/exit is NOT redirected ---------
   { source: "/exit-path", destination: "/paths/exit", permanent: true },
-  { source: "/ai-readiness-audit", destination: "/tools/ai-readiness-audit", permanent: true },
-  { source: "/pricing-1", destination: "/pricing", permanent: true },
+  { source: "/buyer-prep-toolkit", destination: "/paths/exit", permanent: true },
+  { source: "/seller-prep-toolkit", destination: "/paths/exit", permanent: true },
 
-  // NOTE: /the-great-path-difference is a REAL page again (it kept the old
-  // Squarespace URL deliberately, to hold its inbound links). No redirect.
+  // --- AI Readiness Audit ----------------------------------------------------
+  { source: "/ai-readiness-audit", destination: "/ai-readiness", permanent: true },
+  { source: "/paths/ai-readiness", destination: "/ai-readiness", permanent: true },
+  { source: "/tools", destination: "/ai-readiness", permanent: true },
+  { source: "/tools/ai-readiness-audit", destination: "/ai-readiness", permanent: true },
+  { source: "/tools/where-are-you", destination: "/ai-readiness", permanent: true },
+  { source: "/tools/data-template", destination: "/ai-readiness", permanent: true },
 
-  // --- folded into other pages ------------------------------------------
-  { source: "/success-stories", destination: "/examples", permanent: true },
-  { source: "/growth-path-examples", destination: "/examples", permanent: true },
-  // NOTE: /paths needs NO redirect — it's a real page. A self-referential rule
-  // here ({ source: "/paths", destination: "/paths" }) creates an infinite loop.
+  // --- Examples became Results -----------------------------------------------
+  { source: "/examples", destination: "/results", permanent: true },
+  { source: "/examples/dc-clark-homes", destination: "/results", permanent: true },
+  { source: "/examples/:slug", destination: "/results/:slug", permanent: true },
+  { source: "/success-stories", destination: "/results", permanent: true },
+  { source: "/growth-path-examples", destination: "/results", permanent: true },
+  { source: "/tristext", destination: "/results", permanent: true },
 
-  // --- franchise sub-pages, until they're rebuilt ------------------------
+  // --- Franchise sub-pages ---------------------------------------------------
   { source: "/franchisebrief", destination: "/franchises", permanent: true },
   { source: "/franchiseoperator", destination: "/franchises", permanent: true },
 
-  // --- archived / retired ------------------------------------------------
-  // Dan retired the brokerage-leaning toolkits; Exit is the nearest live home.
-  { source: "/buyer-prep-toolkit", destination: "/paths/exit", permanent: true },
-  { source: "/seller-prep-toolkit", destination: "/paths/exit", permanent: true },
-  { source: "/ownership-path", destination: "/paths", permanent: true },
-  { source: "/growth-patharchive", destination: "/paths/automation", permanent: true },
-  { source: "/cleanup-patharchive", destination: "/paths/cleanup", permanent: true },
-  { source: "/tristext", destination: "/examples", permanent: true },
-
-  // --- moved when Free Tools was hidden ---------------------------------
-  { source: "/tools/data-template", destination: "/data-prep", permanent: true },
-
-  // --- Squarespace system paths ------------------------------------------
+  // --- Other old Squarespace URLs --------------------------------------------
+  { source: "/home", destination: "/", permanent: true },
+  { source: "/pricing-1", destination: "/pricing", permanent: true },
   { source: "/cart", destination: "/", permanent: false },
 ];
 

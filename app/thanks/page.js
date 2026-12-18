@@ -8,17 +8,18 @@ export default function Page() {
     <>
       <section className="band-dark">
         <div className="wrap narrow">
-          <h1>It's on its way.</h1>
-          <p className="lead" style={{ marginTop: 16 }}>Check your inbox. If it isn't there in a few minutes, look in spam.</p>
-        </div>
-      </section>
-      <section>
-        <div className="wrap narrow">
-          <div className="placeholder">
-            This page is scheduled in the Launch 1 build plan. Content coming.
-          </div>
+          <h1>Thanks, I got it.</h1>
+          <p className="lead" style={{ marginTop: 16 }}>
+            I read everything that comes in myself and will reply soon. If you have not booked a
+            call yet, you can pick a time now.
+          </p>
           <div className="btn-row" style={{ marginTop: 24 }}>
-            <Link href={BRAND.bookingUrl} className="btn btn-primary">Book a Call</Link>
+            <a href={BRAND.bookingUrl} className="btn btn-gold btn-lg">
+              {BRAND.callLabel}
+            </a>
+            <Link href="/guided-path" className="btn btn-ghost-light btn-lg">
+              How Guided Path works
+            </Link>
           </div>
         </div>
       </section>

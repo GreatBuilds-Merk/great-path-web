@@ -36,7 +36,7 @@ export default function Footer() {
           <span>
             &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </span>
-          <span>Example briefings are marked as samples or as real client work.</span>
+          <span>Samples are labeled as samples. Real client work is labeled as real.</span>
         </div>
       </div>
     </footer>

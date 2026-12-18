@@ -1,298 +1,183 @@
-// ============================================================================
-// /pricing — PUBLIC
-//
-// The table shows dollar RANGES only. The underlying percentages are internal
-// (RATES in lib/brand.js) — the note under the table explains the mechanic in
-// one sentence, and anything more detailed gets fielded on a call.
-// ============================================================================
-
 import Link from "next/link";
 import {
   BRAND,
-  REVENUE_BANDS,
-  TIERS,
-  OTHER_PRICING,
+  GUIDED,
+  EXIT_PRICING,
+  PRICE_DRIVERS,
   BILLING_NOTES,
-  PRICING_NOTE,
-  REPRICING_NOTE,
-  rangeLabel,
-  tierSetup,
-  money,
+  GUIDED_PATH,
+  FAQ,
 } from "@/lib/brand";
 import Icon from "@/components/Icon";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 
 export const metadata = {
   title: "Pricing",
-  description:
-    "What each tier includes, what it costs, and how the price scales with your business.",
+  description: `Guided Path runs ${GUIDED.monthlyLabel} with a one-time setup of ${GUIDED.setupLabel}. Month to month, and ${GUIDED.discountPct}% off the monthly fee when you pay for the year.`,
 };
 
 export default function Pricing() {
+  const priceFaqs = FAQ.filter((f) => ["What does it cost?", "Is there a contract?"].includes(f.q));
+
   return (
     <>
-      <section className="band-dark">
-        <div className="wrap narrow">
-          <div className="eyebrow" style={{ color: "var(--gold)" }}>
-            Pricing
-          </div>
-          <h1 style={{ marginTop: 12 }}>Priced to the size of your business.</h1>
-          <p className="lead" style={{ marginTop: 16 }}>
-            Fortune 500 technology and insight, at small business pricing. One flat price for the
-            engine on its own. For the advised tiers, a rate that fits the business and
-            improves as you grow.
-          </p>
-          <div className="btn-row" style={{ marginTop: 26 }}>
-            <a href={BRAND.bookingUrl} className="btn btn-gold btn-lg">
-              Book a call for your exact quote
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pricing"
+        title={BRAND.priceLine}
+        sub="One clear program, priced by the size and complexity of your business. No surprises after the call."
+      />
 
-      {/* the three tiers */}
       <section>
         <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">The Operator Path</div>
-            <h2 style={{ marginTop: 8 }}>Three tiers. Same engine underneath.</h2>
-            <p>
-              The difference between them is how much human sits on top of it, and how deep the
-              analysis goes.
-            </p>
-          </div>
-
-          <div className="grid cols-3">
-            {TIERS.map((t) => (
-              <div className={`card price-card${t.highlight ? " featured" : ""}`} key={t.id}>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
-                  {t.highlight && <span className="badge">Most popular</span>}
-                </div>
-
-                <h3>{t.name}</h3>
-                <p className="small" style={{ marginTop: 4 }}>
-                  {t.tagline}
-                </p>
-
-                <div className="price" style={{ margin: "14px 0 6px", fontSize: 38 }}>
-                  {t.flatMonthly ? (
-                    <>
-                      {money(t.flatMonthly)}
-                      <small> /mo</small>
-                    </>
-                  ) : (
-                    <>
-                      {rangeLabel(t.id, "b1")}
-                      <small> +/mo</small>
-                    </>
-                  )}
-                </div>
-                <p className="small" style={{ marginBottom: 12 }}>
-                  {t.flatMonthly ? t.note : "Scales with your revenue. See the table below."}
-                </p>
-
-                <p style={{ fontSize: 14.5, marginBottom: 14 }}>{t.summary}</p>
-
-                <ul className="includes" style={{ marginBottom: 16 }}>
-                  {t.includes.map((i) => (
-                    <li key={i}>
-                      <span className="mk">
-                        <Icon name="check" size={16} />
-                      </span>
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="small" style={{ marginTop: "auto" }}>
-                  Setup{" "}
-                  {t.flatSetup
-                    ? money(t.flatSetup)
-                    : `${money(tierSetup(t.id, "b1"))} – ${money(tierSetup(t.id, "b4"))}`}
-                </p>
+          <div className="grid cols-3" style={{ alignItems: "stretch" }}>
+            <div className="card price-card featured">
+              <span className="badge">Most popular</span>
+              <h3>Guided Path</h3>
+              <p className="small">Ongoing consulting, month to month</p>
+              <div className="price" style={{ marginTop: 14, fontSize: 32, lineHeight: 1.15 }}>
+                {GUIDED.monthlyLabel}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* the band table */}
-      <section className="band-cool">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Your band</div>
-            <h2 style={{ marginTop: 8 }}>Find your revenue, read across.</h2>
-          </div>
-
-          <div className="scroll-x">
-            <table
-              style={{
-                width: "100%",
-                minWidth: 620,
-                borderCollapse: "collapse",
-                background: "var(--card)",
-                borderRadius: "var(--radius)",
-                overflow: "hidden",
-                fontSize: 14.5,
-              }}
-            >
-              <thead>
-                <tr style={{ background: "var(--navy)", color: "#fff", textAlign: "left" }}>
-                  <th style={{ padding: "13px 16px", fontWeight: 700 }}>Annual revenue</th>
-                  {TIERS.map((t) => (
-                    <th key={t.id} style={{ padding: "13px 16px", fontWeight: 700 }}>
-                      {t.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {REVENUE_BANDS.map((b, i) => (
-                  <tr
-                    key={b.id}
-                    style={{
-                      borderTop: "1px solid var(--line)",
-                      background: i % 2 ? "var(--card-alt)" : "var(--card)",
-                    }}
-                  >
-                    <td style={{ padding: "13px 16px", fontWeight: 700 }}>{b.label}</td>
-                    {TIERS.map((t) => {
-                      const label = rangeLabel(t.id, b.id);
-                      const setup = tierSetup(t.id, b.id);
-                      return (
-                        <td key={t.id} style={{ padding: "13px 16px" }}>
-                          {label === "Custom" ? (
-                            <span style={{ color: "var(--muted)" }}>Custom</span>
-                          ) : (
-                            <>
-                              <span style={{ fontWeight: 700, whiteSpace: "nowrap" }}>{label}</span>
-                              <span style={{ color: "var(--muted)" }}>/mo</span>
-                              {setup && (
-                                <>
-                                  <br />
-                                  <span className="small">setup {money(setup)}</span>
-                                </>
-                              )}
-                            </>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
+              <p className="small" style={{ marginTop: 4 }}>
+                plus a one-time setup of {GUIDED.setupLabel}
+              </p>
+              <ul className="includes" style={{ marginTop: 16 }}>
+                {GUIDED_PATH.included.map((i) => (
+                  <li key={i}>
+                    <Icon name="check" size={17} /> {i}
+                  </li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+              <div className="btn-row" style={{ marginTop: 18 }}>
+                <a href={BRAND.bookingUrl} className="btn btn-gold btn-block">
+                  {BRAND.callLabel}
+                </a>
+              </div>
+            </div>
+
+            <div className="card price-card">
+              <h3>Exit Path</h3>
+              <p className="small">Get ready to sell</p>
+              <div className="price" style={{ marginTop: 14, fontSize: 32, lineHeight: 1.15 }}>
+                {EXIT_PRICING.label}
+              </div>
+              <p className="small" style={{ marginTop: 4 }}>
+                depending on business size and how organized your data is
+              </p>
+              <p style={{ marginTop: 16 }}>
+                A twelve month readiness program for owners planning to sell in the next one to
+                three years.
+              </p>
+              <div className="btn-row" style={{ marginTop: 18 }}>
+                <Link href="/paths/exit" className="btn btn-ghost btn-block">
+                  See Exit Path
+                </Link>
+              </div>
+            </div>
+
+            <div className="card price-card">
+              <h3>AI Readiness Audit</h3>
+              <p className="small">A quick self-check</p>
+              <div className="price" style={{ marginTop: 14, fontSize: 32, lineHeight: 1.15 }}>
+                Free
+              </div>
+              <p className="small" style={{ marginTop: 4 }}>
+                about 3 minutes
+              </p>
+              <p style={{ marginTop: 16 }}>
+                Five questions, a short score, and the three moves I would make first.
+              </p>
+              <div className="btn-row" style={{ marginTop: 18 }}>
+                <Link href="/ai-readiness" className="btn btn-ghost btn-block">
+                  Take the audit
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div
-            style={{
-              marginTop: 20,
-              padding: "16px 20px",
-              background: "rgba(199,166,90,.14)",
-              borderLeft: "3px solid var(--gold)",
-              borderRadius: 8,
-            }}
-          >
-            <p style={{ fontSize: 15.5, color: "var(--navy-ink)", fontWeight: 600 }}>
-              {PRICING_NOTE}
-            </p>
-            <p style={{ fontSize: 15, marginTop: 10, color: "var(--ink)" }}>{REPRICING_NOTE}</p>
-          </div>
-
-          <p className="small" style={{ marginTop: 14 }}>
-            Annual prepay saves about 20%. Setup is often reduced or waived when you bundle across
-            roles.
+          <p className="small" style={{ textAlign: "center", marginTop: 20 }}>
+            Running several locations or a franchise system?{" "}
+            <Link href="/franchises" style={{ color: "var(--navy)", fontWeight: 700 }}>
+              Franchise and multi-unit pricing is custom per unit
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      {/* everything else */}
-      <section>
+      <section className="band-cool">
         <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">More ways to work together</div>
-            <h2 style={{ marginTop: 8 }}>Priced outside the ladder.</h2>
+          <div className="section-head center">
+            <div className="eyebrow">What sets your price</div>
+            <h2>Where in the range you land.</h2>
+            <p className="lead">
+              I do not publish a price table, because two businesses of the same size can need very
+              different amounts of work. Four things move the number.
+            </p>
           </div>
-
-          <div className="grid cols-2">
-            {OTHER_PRICING.map((o) => (
-              <div className="card" key={o.id}>
-                <h3>{o.name}</h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 700,
-                    color: "var(--navy)",
-                    fontSize: 26,
-                    margin: "8px 0 10px",
-                  }}
-                >
-                  {o.line}
-                </p>
-                <p>{o.body}</p>
+          <div className="grid cols-4" style={{ marginTop: 28 }}>
+            {PRICE_DRIVERS.map((d) => (
+              <div className="card" key={d.title}>
+                <h3>{d.title}</h3>
+                <p style={{ marginTop: 6 }}>{d.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* how billing works */}
-      <section className="band-cool">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Good to know</div>
-            <h2 style={{ marginTop: 8 }}>How billing works.</h2>
-          </div>
+      <section>
+        <div className="wrap narrow">
+          <h2>Pay for the year, save {GUIDED.discountPct}%</h2>
+          <p className="lead" style={{ marginTop: 12 }}>
+            Prepay the year and the monthly fee drops {GUIDED.discountPct}%, which works out to
+            about ${GUIDED.annualMonthlyLow.toLocaleString("en-US")} to $
+            {GUIDED.annualMonthlyHigh.toLocaleString("en-US")} a month across the range. The
+            discount applies to the monthly fee only, not to setup.
+          </p>
+        </div>
+      </section>
 
-          <div className="grid cols-3">
+      <section className="band-alt">
+        <div className="wrap">
+          <div className="section-head center">
+            <h2>How billing works</h2>
+          </div>
+          <div className="grid cols-4" style={{ marginTop: 28 }}>
             {BILLING_NOTES.map((b) => (
-              <div className="card step" key={b.n}>
+              <div className="step" key={b.n}>
                 <span className="n">{b.n}</span>
                 <h3>{b.title}</h3>
-                <p style={{ marginTop: 8 }}>{b.body}</p>
+                <p>{b.body}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="stack-lg" style={{ marginTop: 40 }}>
-            <div>
-              <h3>Is there a contract?</h3>
-              <p style={{ marginTop: 8, color: "var(--muted)" }}>
-                No long-term lock-in. Annual plans run for the year you prepay; monthly plans are
-                month-to-month. If it isn&apos;t earning its keep, you can stop.
-              </p>
-            </div>
-            <div>
-              <h3>What if my revenue changes mid-year?</h3>
-              <p style={{ marginTop: 8, color: "var(--muted)" }}>
-                Nothing changes mid-year. We revisit your rate at your one-year mark. Increases use
-                a twenty-four month average, decreases the last twelve.
-              </p>
-            </div>
-            <div>
-              <h3>Do I need new software?</h3>
-              <p style={{ marginTop: 8, color: "var(--muted)" }}>
-                No. We connect the tools you already use. Setup covers building that connection and
-                your reporting. There&apos;s nothing new to buy.
+      <section>
+        <div className="wrap narrow">
+          <h2>Common questions</h2>
+          <div className="stack" style={{ marginTop: 20 }}>
+            {priceFaqs.map((f) => (
+              <div className="card" key={f.q}>
+                <h3>{f.q}</h3>
+                <p style={{ marginTop: 6 }}>{f.a}</p>
+              </div>
+            ))}
+            <div className="card">
+              <h3>What if it is not worth it for my business?</h3>
+              <p style={{ marginTop: 6 }}>
+                Then I will tell you on the first call. The point of the call is to find out
+                honestly whether the numbers can work, and I would rather say no than take your
+                money.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band-dark">
-        <div className="wrap narrow" style={{ textAlign: "center" }}>
-          <h2>Let&apos;s find your exact number.</h2>
-          <p className="lead" style={{ marginTop: 14 }}>
-            A short call is all it takes to map the right fit and give you a clear, no-obligation
-            quote.
-          </p>
-          <div className="btn-row" style={{ marginTop: 26, justifyContent: "center" }}>
-            <a href={BRAND.bookingUrl} className="btn btn-gold btn-lg">
-              Book your free call
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand headline="Want a number for your business?" />
     </>
   );
 }

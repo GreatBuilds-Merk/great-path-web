@@ -15,7 +15,7 @@ export function generateMetadata({ params }) {
   const e = getExample(params.slug);
   if (!e) return {};
   return {
-    title: `${e.company.short} · Example Briefing`,
+    title: `${e.company.short} · Sample Review`,
     description: e.meta.blurb,
   };
 }
@@ -30,8 +30,8 @@ export default function ExamplePage({ params }) {
     <>
       <section style={{ paddingBottom: 0 }}>
         <div className="wrap narrow">
-          <Link href="/examples" className="small" style={{ fontWeight: 700, color: "var(--navy)" }}>
-            ← All examples
+          <Link href="/results" className="small" style={{ fontWeight: 700, color: "var(--navy)" }}>
+            ← All results
           </Link>
 
           <p
@@ -46,14 +46,14 @@ export default function ExamplePage({ params }) {
           >
             {e.real ? (
               <>
-                <strong>Real client briefing.</strong> The name and logo were changed at the
+                <strong>Real client review.</strong> The name and logo were changed at the
                 owner&apos;s request. The numbers and the analysis are theirs.
               </>
             ) : (
               <>
-                <strong>Sample briefing.</strong> The business is illustrative, built to show the
-                format and the depth of the analysis. The layout and the engine behind it are the
-                real thing.
+                <strong>Sample review.</strong> The business is illustrative, built to show the
+                format and the depth of the analysis. The format and the depth of the
+                analysis are what you would get.
               </>
             )}
           </p>
@@ -81,17 +81,17 @@ export default function ExamplePage({ params }) {
 
       <section className="band-alt">
         <div className="wrap narrow" style={{ textAlign: "center" }}>
-          <h2>This one is {e.meta.industry.toLowerCase()}. Yours would be yours.</h2>
+          <h2>This one is {e.meta.industry.toLowerCase()}. Yours would be built around you.</h2>
           <p className="lead" style={{ marginTop: 14 }}>
-            Same engine, your data, your Path. We&apos;ll map what your first briefing looks like on
-            a call.
+            Same depth of analysis, your numbers, your goals. We&apos;ll map what working together
+            looks like on a call.
           </p>
           <div className="btn-row" style={{ marginTop: 24, justifyContent: "center" }}>
             <a href={BRAND.bookingUrl} className="btn btn-primary btn-lg">
-              Book a free discovery call
+              {BRAND.callLabel}
             </a>
-            <Link href="/examples" className="btn btn-ghost">
-              See another example
+            <Link href="/results" className="btn btn-ghost">
+              See all results
             </Link>
           </div>
         </div>

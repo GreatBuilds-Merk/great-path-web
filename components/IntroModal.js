@@ -22,7 +22,7 @@ import { usePathname } from "next/navigation";
 import { BRAND, POPUP } from "@/lib/brand";
 import Icon from "./Icon";
 
-const SUPPRESS = ["/contact", "/pricing", "/terms", "/privacy"];
+const SUPPRESS = ["/contact", "/pricing", "/ai-readiness", "/terms", "/privacy", "/thanks"];
 
 export default function IntroModal() {
   const [open, setOpen] = useState(false);

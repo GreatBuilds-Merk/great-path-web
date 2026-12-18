@@ -2,49 +2,50 @@ import Link from "next/link";
 import {
   BRAND,
   HERO,
-  TOOLS,
+  CREDENTIALS,
   PROBLEM,
+  LANES,
   HOW_IT_WORKS,
-  DIFFERENCE,
-  PATHS,
-  WHAT_CHANGES,
-  PROOF,
-  TIERS,
-  FAQ,
+  SPLIT,
+  PRICING_TEASER,
   FOUNDER,
+  FAQ,
+  RESULTS_SLUGS,
 } from "@/lib/brand";
-import { EXAMPLES } from "@/lib/examples";
+import { getExample } from "@/lib/examples";
 import Icon from "@/components/Icon";
-import BriefMockup from "@/components/BriefMockup";
+import DanPhoto, { hasDanPhoto } from "@/components/DanPhoto";
+import CtaBand from "@/components/CtaBand";
 
 export default function Home() {
-  const flagship = PATHS.find((p) => p.flagship);
-  const others = PATHS.filter((p) => !p.flagship && p.slug !== "ai-readiness");
+  const photo = hasDanPhoto();
+  const samples = RESULTS_SLUGS.map(getExample).filter(Boolean);
 
   return (
     <>
-      {/* 1 — HERO ---------------------------------------------------------- */}
+      {/* HERO */}
       <section className="band-dark" style={{ paddingTop: 44 }}>
         <div className="wrap">
-          <div className="hero-grid" style={{ display: "grid", gap: 36, alignItems: "center" }}>
+          <div
+            className={photo ? "hero-grid" : ""}
+            style={{ display: "grid", gap: 36, alignItems: "center" }}
+          >
             <div>
               <div className="eyebrow" style={{ color: "var(--gold)" }}>
                 {HERO.eyebrow}
               </div>
               <h1 style={{ marginTop: 14 }}>{HERO.headline}</h1>
-              <p className="lead" style={{ marginTop: 16, maxWidth: 540 }}>
+              <p className="lead" style={{ marginTop: 16, maxWidth: 580 }}>
                 {HERO.sub}
               </p>
-
               <div className="btn-row" style={{ marginTop: 26 }}>
                 <a href={BRAND.bookingUrl} className="btn btn-gold btn-lg">
-                  Book a free discovery call
+                  {BRAND.callLabel}
                 </a>
                 <a href="#how" className="btn btn-ghost-light btn-lg">
                   See how it works
                 </a>
               </div>
-
               <ul
                 style={{
                   display: "flex",
@@ -55,459 +56,264 @@ export default function Home() {
                   color: "var(--on-dark-muted)",
                 }}
               >
-                {HERO.trust.map((t, i) => (
+                {HERO.trust.map((t) => (
                   <li key={t} style={{ display: "flex", gap: 7, alignItems: "center" }}>
                     <span style={{ color: "var(--gold)" }}>
-                      <Icon name="check" size={15} stroke={3} />
+                      <Icon name="check" size={15} />
                     </span>
-                    <span style={i === HERO.trust.length - 1 ? { fontWeight: 700, color: "#fff" } : undefined}>
-                      {t}
-                    </span>
+                    {t}
                   </li>
                 ))}
               </ul>
             </div>
+            {photo && (
+              <div style={{ justifySelf: "center" }}>
+                <DanPhoto size={380} />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <BriefMockup />
+      {/* CREDIBILITY STRIP */}
+      <section className="band-cool" style={{ paddingTop: 36, paddingBottom: 36 }}>
+        <div className="wrap">
+          <div className="cred">
+            {CREDENTIALS.map((c) => (
+              <div className="cred-item" key={c.title}>
+                <span className="ico gold">
+                  <Icon name={c.icon} size={22} />
+                </span>
+                <div>
+                  <h4>{c.title}</h4>
+                  <p>{c.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROBLEM */}
+      <section>
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">{PROBLEM.eyebrow}</div>
+            <h2>{PROBLEM.headline}</h2>
+            <p className="lead">{PROBLEM.sub}</p>
+          </div>
+          <div className="grid cols-3" style={{ marginTop: 32 }}>
+            {PROBLEM.cards.map((c) => (
+              <div className="card" key={c.title}>
+                <span className="ico navy">
+                  <Icon name={c.icon} size={22} />
+                </span>
+                <h3 style={{ marginTop: 14 }}>{c.title}</h3>
+                <p style={{ marginTop: 6 }}>{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TWO LANES */}
+      <section className="band-alt">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">Who I work with</div>
+            <h2>Two kinds of business, one approach.</h2>
+          </div>
+          <div className="grid cols-2" style={{ marginTop: 32 }}>
+            {LANES.map((l) => (
+              <Link href={l.href} className="card path-card" key={l.slug}>
+                <span className="tag">{l.tag}</span>
+                <span className={`ico ${l.accent}`}>
+                  <Icon name={l.icon} size={22} />
+                </span>
+                <h3>{l.title}</h3>
+                <p>{l.body}</p>
+                <span className="more">
+                  See how it works <Icon name="arrow" size={15} />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <p className="small" style={{ textAlign: "center", marginTop: 20 }}>
+            Running several locations or a franchise system?{" "}
+            <Link href="/franchises" style={{ color: "var(--navy)", fontWeight: 700 }}>
+              See the multi-unit program
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section id="how">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">{HOW_IT_WORKS.eyebrow}</div>
+            <h2>{HOW_IT_WORKS.headline}</h2>
+            <p className="lead">{HOW_IT_WORKS.sub}</p>
+          </div>
+          <div className="grid cols-4" style={{ marginTop: 32 }}>
+            {HOW_IT_WORKS.steps.map((s) => (
+              <div className="step" key={s.n}>
+                <span className="n">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="btn-row" style={{ marginTop: 32, justifyContent: "center" }}>
+            <Link href="/guided-path" className="btn btn-primary">
+              Read about Guided Path
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* AI / HUMAN SPLIT */}
+      <section className="band-navy">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow" style={{ color: "var(--gold)" }}>
+              {SPLIT.eyebrow}
+            </div>
+            <h2>{SPLIT.headline}</h2>
+            <p className="lead">{SPLIT.sub}</p>
+          </div>
+          <div className="grid cols-3" style={{ marginTop: 32 }}>
+            {SPLIT.cols.map((c) => (
+              <div className="card" key={c.label}>
+                <span className="tag">{c.label}</span>
+                <h3>{c.title}</h3>
+                <ul className="stack-sm" style={{ marginTop: 10 }}>
+                  {c.points.map((p) => (
+                    <li key={p} style={{ display: "flex", gap: 8 }}>
+                      <span style={{ color: "var(--gold-deep)", flex: "0 0 auto" }}>
+                        <Icon name="check" size={16} />
+                      </span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROOF */}
+      <section>
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">Proof</div>
+            <h2>See what the work looks like.</h2>
+            <p className="lead">
+              Sample monthly reviews built to show the depth of the analysis. Each one is labeled
+              as a sample or as real client work.
+            </p>
+          </div>
+          <div className="grid cols-2" style={{ marginTop: 32 }}>
+            {samples.map((e) => (
+              <Link href={`/results/${e.slug}`} className="card path-card" key={e.slug}>
+                <span className="tag">{e.real ? "Real client" : "Sample"}</span>
+                <h3>{e.company.short}</h3>
+                <p className="small">
+                  {e.meta.industry} · {e.meta.revenue}
+                </p>
+                <p>{e.meta.blurb}</p>
+                <span className="more">
+                  Read it <Icon name="arrow" size={15} />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="btn-row" style={{ marginTop: 24, justifyContent: "center" }}>
+            <Link href="/results" className="btn btn-ghost">
+              See all results
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING TEASER */}
+      <section className="band-cool">
+        <div className="wrap narrow" style={{ textAlign: "center" }}>
+          <div className="eyebrow">{PRICING_TEASER.eyebrow}</div>
+          <h2 style={{ marginTop: 8 }}>{PRICING_TEASER.headline}</h2>
+          <p className="lead" style={{ marginTop: 14 }}>
+            {PRICING_TEASER.body}
+          </p>
+          <div className="btn-row" style={{ marginTop: 24, justifyContent: "center" }}>
+            <Link href="/pricing" className="btn btn-primary btn-lg">
+              See pricing
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDER NOTE */}
+      <section>
+        <div className="wrap narrow">
+          <div className="card" style={{ padding: 32 }}>
+            <div className="eyebrow">A note from Dan</div>
+            <p
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(22px,3.4vw,28px)",
+                lineHeight: 1.35,
+                color: "var(--navy-ink)",
+                marginTop: 12,
+              }}
+            >
+              {FOUNDER.quote}
+            </p>
+            <p style={{ marginTop: 16, fontWeight: 700 }}>
+              {FOUNDER.name}
+              <span style={{ fontWeight: 400, color: "var(--muted)" }}> · {FOUNDER.title}</span>
+            </p>
+            <div className="btn-row" style={{ marginTop: 16 }}>
+              <Link href="/about" className="btn btn-ghost">
+                More about me
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2 — TOOLS STRIP --------------------------------------------------- */}
-      <section style={{ padding: "34px 0", borderBottom: "1px solid var(--line)" }}>
-        <div className="wrap" style={{ textAlign: "center" }}>
-          <p className="small" style={{ marginBottom: 16 }}>
-            Works with the tools you already run your business on
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "12px 30px",
-              fontWeight: 700,
-              fontSize: 15,
-              color: "var(--muted)",
-            }}
-          >
-            {TOOLS.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3 — THE PROBLEM --------------------------------------------------- */}
-      <section className="band-cool">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">{PROBLEM.eyebrow}</div>
-            <h2 style={{ marginTop: 8 }}>{PROBLEM.headline}</h2>
-            <p>{PROBLEM.sub}</p>
-          </div>
-          <div className="grid cols-3">
-            {PROBLEM.cards.map((c, i) => (
-              <div className="card" key={c.title}>
-                <div
-                  className={`ico ${["rust", "gold", "teal"][i % 3]}`}
-                  style={{ marginBottom: 12 }}
-                >
-                  <Icon name={c.icon} size={22} />
-                </div>
-                <h3>{c.title}</h3>
-                <p style={{ marginTop: 8 }}>{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4 — HOW IT WORKS -------------------------------------------------- */}
-      <section id="how" style={{ scrollMarginTop: 80 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">{HOW_IT_WORKS.eyebrow}</div>
-            <h2 style={{ marginTop: 8 }}>{HOW_IT_WORKS.headline}</h2>
-            <p>{HOW_IT_WORKS.sub}</p>
-          </div>
-
-          <div className="grid cols-3">
-            {HOW_IT_WORKS.steps.map((s) => (
-              <div className="card step" key={s.n}>
-                <span className="n">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p style={{ marginTop: 8 }}>{s.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <p
-            style={{
-              marginTop: 22,
-              padding: "14px 18px",
-              background: "rgba(199,166,90,.14)",
-              borderLeft: "3px solid var(--gold)",
-              borderRadius: 8,
-              fontSize: 14.5,
-            }}
-          >
-            {HOW_IT_WORKS.flywheel}
-          </p>
-
-          <div className="btn-row" style={{ marginTop: 26 }}>
-            <a href={BRAND.bookingUrl} className="btn btn-primary btn-lg">
-              Book a free discovery call
-            </a>
-          </div>
-          <p className="small" style={{ marginTop: 10 }}>
-            {HOW_IT_WORKS.ctaNote}
-          </p>
-        </div>
-      </section>
-
-      {/* 5 — WHY DIFFERENT ------------------------------------------------- */}
-      <section className="band-navy">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">{DIFFERENCE.eyebrow}</div>
-            <h2 style={{ marginTop: 8 }}>{DIFFERENCE.headline}</h2>
-            <p>{DIFFERENCE.sub}</p>
-          </div>
-
-          <p
-            style={{
-              fontSize: "clamp(22px,3.6vw,30px)",
-              fontWeight: 800,
-              color: "var(--gold)",
-              letterSpacing: "-.02em",
-              borderLeft: "4px solid var(--gold)",
-              paddingLeft: 18,
-              margin: "0 0 32px",
-            }}
-          >
-            “{DIFFERENCE.quote}”
-          </p>
-
-          <div className="grid cols-3">
-            {DIFFERENCE.cards.map((c) => (
-              <div className="card" key={c.title}>
-                <h3>{c.title}</h3>
-                <p style={{ marginTop: 8 }}>{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6 — THE PATHS ----------------------------------------------------- */}
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Our Paths</div>
-            <h2 style={{ marginTop: 8 }}>Find the path that fits where you are.</h2>
-            <p>
-              One engine, five ways to put it to work. Start with the flagship, or jump straight
-              to what you need today.
-            </p>
-          </div>
-
-          {flagship && (
-            <Link
-              href={`/paths/${flagship.slug}`}
-              className="card path-card"
-              style={{
-                borderColor: "var(--gold)",
-                borderWidth: 2,
-                marginBottom: 18,
-                "--accent": "var(--gold)",
-              }}
-            >
-              <div className={`ico ${flagship.accent}`} style={{ marginBottom: 12 }}>
-                <Icon name={flagship.icon} size={24} />
-              </div>
-              <span className="badge">{flagship.badge}</span>
-              <h3 style={{ fontSize: "clamp(21px,3vw,26px)", marginTop: 6 }}>
-                The {flagship.name} Path
-              </h3>
-              <p>{flagship.promise}</p>
-              <span className="more">
-                Explore this Path <Icon name="arrow" size={15} />
-              </span>
-            </Link>
-          )}
-
-          <div className="grid cols-4">
-            {others.map((p) => (
-              <Link
-                href={`/paths/${p.slug}`}
-                className="card path-card"
-                key={p.slug}
-                style={{ "--accent": `var(--${p.accent})` }}
-              >
-                <div className={`ico ${p.accent}`} style={{ marginBottom: 10 }}>
-                  <Icon name={p.icon} size={22} />
-                </div>
-                <span className="tag">{p.badge}</span>
-                <h3>The {p.name} Path</h3>
-                <p>{p.short}</p>
-                <span className="more">
-                  Explore <Icon name="arrow" size={15} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7 — WHAT CHANGES -------------------------------------------------- */}
-      <section className="band-warm">
+      {/* FAQ */}
+      <section className="band-alt">
         <div className="wrap narrow">
-          <div className="eyebrow">{WHAT_CHANGES.eyebrow}</div>
-          <h2 style={{ marginTop: 8 }}>{WHAT_CHANGES.headline}</h2>
-          <p className="lead" style={{ marginTop: 12 }}>
-            {WHAT_CHANGES.sub}
-          </p>
-          <ul className="fit-list fit-yes" style={{ marginTop: 24 }}>
-            {WHAT_CHANGES.points.map((t) => (
-              <li key={t}>
-                <span className="mk">
-                  <Icon name="check" size={17} />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 8 — PROOF --------------------------------------------------------- */}
-      <section className="band-navy">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">{PROOF.eyebrow}</div>
-            <h2 style={{ marginTop: 8 }}>{PROOF.headline}</h2>
+          <div className="section-head center">
+            <h2>Questions owners ask</h2>
           </div>
-
-          <div className="grid cols-2">
-            {PROOF.cases.map((c) => (
-              <div className="card" key={c.title}>
-                <h3>{c.title}</h3>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(3,1fr)",
-                    gap: 12,
-                    margin: "18px 0",
-                    paddingBottom: 18,
-                    borderBottom: "1px solid var(--line)",
-                  }}
-                >
-                  {c.stats.map((s) => (
-                    <div key={s.label}>
-                      <div className="stat-num">{s.value}</div>
-                      <div style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 3, lineHeight: 1.3 }}>
-                        {s.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p>{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8b — EXAMPLES ----------------------------------------------------- */}
-      <section className="band-cool">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Examples</div>
-            <h2 style={{ marginTop: 8 }}>This is what shows up every month.</h2>
-            <p>
-              Two sample briefings built to show the format, and one from a real client whose name
-              and logo were changed at their request.
-            </p>
-          </div>
-
-          <div className="grid cols-3">
-            {EXAMPLES.map((e) => (
-              <Link href={`/examples/${e.slug}`} className="card path-card" key={e.slug}>
-                <span
-                  className="tag"
-                  style={{ color: e.real ? "var(--gold-deep)" : "var(--muted)" }}
-                >
-                  {e.real ? "Real client" : "Sample"} · {e.meta.path} Path
-                </span>
-                <h3>{e.company.short}</h3>
-                <p className="small" style={{ marginTop: -2 }}>
-                  {e.meta.industry}
-                </p>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 14,
-                    marginTop: 14,
-                    paddingTop: 14,
-                    borderTop: "1px solid var(--line)",
-                  }}
-                >
-                  {e.kpis.slice(0, 3).map((k) => (
-                    <div key={k.label} style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-.02em" }}>
-                        {k.value}
-                      </div>
-                      <div
-                        style={{
-                          fontSize: 10.5,
-                          color: "var(--muted)",
-                          marginTop: 2,
-                          lineHeight: 1.25,
-                        }}
-                      >
-                        {k.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <span className="more">
-                  Read the full briefing <Icon name="arrow" size={15} />
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="btn-row" style={{ marginTop: 24 }}>
-            <Link href="/examples" className="btn btn-primary">
-              See all the example briefings
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 10 — PRICING TEASER -----------------------------------------------
-          No numbers here on purpose. Pricing is quoted privately — the /pricing
-          page exists but is unlinked. See the NOTE above NAV in lib/brand.js. */}
-      <section className="band-cool">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Pricing</div>
-            <h2 style={{ marginTop: 8 }}>Priced to the size of your business.</h2>
-            <p>
-              Fortune 500 technology and insight, at small business pricing. Your rate is set from
-              your revenue, so as we help you grow, your price never spikes.
-            </p>
-          </div>
-
-          <div className="grid cols-3">
-            {TIERS.map((t) => (
-              <div className={`card price-card${t.highlight ? " featured" : ""}`} key={t.id}>
-                {t.highlight && (
-                  <span className="badge" style={{ marginBottom: 10 }}>
-                    Flagship
-                  </span>
-                )}
-                <h3>{t.name}</h3>
-                <p className="small" style={{ marginTop: 4, marginBottom: 10 }}>
-                  {t.tagline}
-                </p>
-                <p style={{ fontSize: 14.5 }}>{t.summary}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="btn-row" style={{ marginTop: 24 }}>
-            <a href={BRAND.bookingUrl} className="btn btn-primary">
-              Book a call for your exact number
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 11 — FOUNDER ------------------------------------------------------ */}
-      <section>
-        <div className="wrap narrow">
-          <div className="eyebrow">Why Great Path exists</div>
-          <blockquote
-            style={{
-              fontSize: "clamp(18px,2.8vw,23px)",
-              lineHeight: 1.5,
-              color: "var(--navy-ink)",
-              fontWeight: 600,
-              borderLeft: "4px solid var(--gold)",
-              paddingLeft: 20,
-              margin: "18px 0 16px",
-            }}
-          >
-            “{FOUNDER.quote}”
-          </blockquote>
-          <p style={{ fontWeight: 700 }}>
-            {FOUNDER.name}, <span style={{ color: "var(--muted)", fontWeight: 500 }}>{FOUNDER.title}</span>
-          </p>
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "8px 10px",
-              marginTop: 24,
-            }}
-          >
-            {FOUNDER.values.map((v) => (
-              <span key={v} className="badge">
-                {v}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 12 — FAQ ---------------------------------------------------------- */}
-      <section className="band-cool">
-        <div className="wrap narrow">
-          <div className="eyebrow">Questions</div>
-          <h2 style={{ marginTop: 8 }}>What owners usually ask</h2>
-          <div className="stack-lg" style={{ marginTop: 26 }}>
+          <div className="stack" style={{ marginTop: 28 }}>
             {FAQ.map((f) => (
-              <details
-                key={f.q}
-                style={{
-                  background: "var(--card)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-sm)",
-                  padding: "16px 18px",
-                }}
-              >
-                <summary style={{ fontWeight: 700, cursor: "pointer", fontSize: 16 }}>
+              <details className="card" key={f.q} style={{ padding: "16px 20px" }}>
+                <summary style={{ cursor: "pointer", fontWeight: 700, color: "var(--navy-ink)" }}>
                   {f.q}
                 </summary>
-                <p style={{ marginTop: 10, color: "var(--muted)" }}>{f.a}</p>
+                <p style={{ marginTop: 10 }}>
+                  {f.a}
+                  {f.q === "What does it cost?" && (
+                    <>
+                      {" "}
+                      <Link href="/pricing" style={{ color: "var(--navy)", fontWeight: 700 }}>
+                        See pricing
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 13 — FINAL CTA ---------------------------------------------------- */}
-      <section className="band-dark">
-        <div className="wrap narrow" style={{ textAlign: "center" }}>
-          <h2>Ready to see your numbers work for you?</h2>
-          <p className="lead" style={{ marginTop: 14 }}>
-            One short call. We'll show you the insight hiding in your
-            business, and the first moves to grow it.
-          </p>
-          <div className="btn-row" style={{ marginTop: 26, justifyContent: "center" }}>
-            <a href={BRAND.bookingUrl} className="btn btn-gold btn-lg">
-              Book my free discovery call
-            </a>
-          </div>
-          <p className="small" style={{ marginTop: 14, color: "var(--on-dark-muted)" }}>
-            No pitch deck. No obligation. Just a clear look at where your data can take you.
-          </p>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

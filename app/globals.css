@@ -915,3 +915,175 @@ footer.site a:hover {
 .modal-dismiss:hover {
   color: var(--ink);
 }
+
+/* ==========================================================================
+   Forms, quiz, notices (added Dec 2026 for Apply and the AI Readiness Audit)
+   ========================================================================== */
+.form {
+  display: grid;
+  gap: 18px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label,
+.quiz-q legend {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy-ink);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming into the field */
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  min-height: 48px;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold-deep);
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-error {
+  color: var(--behind);
+  font-weight: 600;
+  font-size: 15px;
+}
+.notice {
+  background: rgba(199, 166, 90, 0.14);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 16px 18px;
+  color: var(--navy-ink);
+}
+.quiz-q {
+  border: none;
+  display: grid;
+  gap: 10px;
+}
+.quiz-q legend {
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.quiz-q .n {
+  color: var(--gold-deep);
+  margin-right: 4px;
+}
+.opts {
+  display: grid;
+  gap: 8px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  min-height: 48px;
+  cursor: pointer;
+  font-size: 15.5px;
+}
+.opt input {
+  accent-color: var(--navy);
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.opt.on {
+  border-color: var(--navy);
+  background: var(--tint-navy);
+}
+.band-cool-card {
+  background: var(--band-cool);
+}
+
+/* credentials strip */
+.cred {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .cred {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .cred {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.cred-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.cred-item h4 {
+  margin-bottom: 3px;
+}
+.cred-item p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* milestone / plan rows */
+.plan-row {
+  display: grid;
+  gap: 6px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.plan-row:first-child {
+  border-top: none;
+}
+.plan-row .when {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+@media (min-width: 700px) {
+  .plan-row {
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+  }
+}
+
+/* pill list (who it covers) */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.pill {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy-ink);
+}

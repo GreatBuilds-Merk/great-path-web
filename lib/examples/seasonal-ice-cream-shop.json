@@ -8,7 +8,7 @@
   "industry": "Seasonal food retail",
   "path": "Exit",
   "revenue": "~$119K annual",
-  "blurb": "A seasonal shop being prepared for sale. What the next owner is buying, the four named actions that turn it profitable, and the one line big enough to decide the outcome."
+  "blurb": "A seasonal shop being prepared for sale. What the next owner is buying, what the actions already in hand are worth, and exactly what is left to do."
  },
  "kpis": [
   {
@@ -22,12 +22,12 @@
   },
   {
    "icon": "road",
-   "label": "PATH TO PROFIT",
-   "value": "+$4.2K",
+   "label": "GAP TO BREAKEVEN",
+   "value": "$8.9K",
    "delta": "",
-   "dir": "up",
-   "m": "at full run rate",
-   "y": "from -$21.5K today, four named actions"
+   "dir": "down",
+   "m": "after the actions in hand",
+   "y": "closes on 10 more wholesale accounts"
   },
   {
    "icon": "gauge",
