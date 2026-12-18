@@ -7,7 +7,7 @@ import CtaBand from "@/components/CtaBand";
 export const metadata = {
   title: "About",
   description:
-    "Nearly two decades of analytics at a global leader, plus a physical shop, an online business, and a social following built from scratch.",
+    "Over a decade of analytics at a global leader, plus a physical shop, an online business, and a social following built from scratch.",
 };
 
 export default function About() {
